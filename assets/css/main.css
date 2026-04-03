@@ -1,0 +1,38 @@
+/**
+ * Persona - Ana stil giriş noktası
+ * Tüm modüller buradan import edilir.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Design system (renkler, tipografi, spacing, shadows) */
+@import 'design-system.css';
+
+/* Layout & grid */
+@import 'layout.css';
+
+/* Bileşenler */
+@import 'components/buttons.css';
+@import 'components/cards.css';
+@import 'components/nav.css';
+@import 'components/avatars-badges.css';
+@import 'components/post-card.css';
+@import 'components/forms.css';
+@import 'components/tabs.css';
+@import 'components/empty-states.css';
+@import 'components/footer.css';
+@import 'components/profile.css';
+@import 'components/modals.css';
+@import 'components/article-reader.css';
+@import 'components/featured-people.css';
+@import 'components/app-sidebar.css';
+
+/* Sayfa stilleri */
+@import 'pages/feed.css';
+
+/* Utilities */
+@import 'utilities.css';
+@import 'utilities-extended.css';
+
+/* Animasyonlar */
+@import 'animations.css';

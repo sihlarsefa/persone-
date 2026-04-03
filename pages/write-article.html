@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makale Yaz · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">◆ Persona</a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona">Profil</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html" class="btn-persona btn-persona-ghost btn-persona-sm">Taslak kaydet</a>
+      <button type="button" class="btn-persona btn-persona-outline btn-persona-sm">Önizleme</button>
+      <button type="button" class="btn-persona btn-persona-primary btn-persona-sm" id="btnPublish">Yayınla</button>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona" style="max-width: 800px;">
+        <h1 class="mb-4">Yeni makale</h1>
+        <div class="card-persona mb-4">
+          <div class="card-body-persona">
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Kapak görseli</label>
+              <div class="border rounded p-4 text-center text-secondary" style="border-style: dashed !important; border-color: var(--color-border) !important; min-height: 180px;">
+                <p class="mb-2 small">Kapak görseli yükle</p>
+                <input type="file" accept="image/*" class="d-none" id="coverImage">
+                <button type="button" class="btn-persona btn-persona-outline btn-persona-sm" onclick="document.getElementById('coverImage').click()">Dosya seç</button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Başlık</label>
+              <input type="text" class="form-control-persona" placeholder="Makale başlığı" style="font-size: 1.25rem;">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">İçerik (Markdown hissi)</label>
+              <textarea class="form-control-persona" rows="14" placeholder="İçeriğini yaz. Başlıklar için ## kullanabilirsin."></textarea>
+              <p class="small text-secondary mt-1">Önizleme ile biçimlendirmeyi kontrol edebilirsin.</p>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label small text-secondary">Seri (opsiyonel)</label>
+                <select class="form-control-persona form-select">
+                  <option>Seri seç</option>
+                  <option>Kariyer Yazıları</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label small text-secondary">Okuma süresi (otomatik hesaplanır)</label>
+                <input type="text" class="form-control-persona" placeholder="~5 dk" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <a href="profile.html" class="btn-persona btn-persona-outline">Taslak kaydet</a>
+          <button type="button" class="btn-persona btn-persona-outline">Önizleme</button>
+          <button type="button" class="btn-persona btn-persona-primary" id="btnPublishFooter">Yayınla</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    document.getElementById('btnPublish').addEventListener('click', function() {
+      alert('Makale yayınlandı (demo).');
+      location.href = 'article-reader.html';
+    });
+    document.getElementById('btnPublishFooter').addEventListener('click', function() {
+      document.getElementById('btnPublish').click();
+    });
+  </script>
+</body>
+</html>

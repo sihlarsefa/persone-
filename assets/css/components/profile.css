@@ -1,0 +1,133 @@
+/**
+ * Persona - Profil bileşenleri
+ * Kapak, avatar overlay, istatistik satırı, sekme içerikleri
+ */
+
+.profile-cover {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-secondary-700) 50%, var(--color-primary-900) 100%);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .profile-cover {
+    height: 280px;
+  }
+}
+
+.profile-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.2) 100%);
+  pointer-events: none;
+}
+
+.profile-header {
+  position: relative;
+  padding: 0 var(--space-5) var(--space-6);
+}
+
+.profile-avatar-wrap {
+  margin-top: -48px;
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .profile-avatar-wrap {
+    margin-top: -64px;
+  }
+}
+
+.profile-info {
+  margin-bottom: var(--space-5);
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-1);
+}
+
+.profile-username {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.profile-bio {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+  max-width: 560px;
+}
+
+.profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .profile-stats {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.profile-stat-item {
+  text-align: center;
+}
+
+.profile-stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  display: block;
+  line-height: 1.2;
+}
+
+.profile-stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-0-5);
+}
+
+.profile-reputation-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.profile-reputation-value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-secondary-600);
+}
+
+.profile-reputation-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yazılımda Kariyer Yolculuğu · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">◆ Persona</a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona">Profil</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-persona btn-persona-ghost btn-persona-sm">🔖 Kaydet</button>
+      <button class="btn-persona btn-persona-ghost btn-persona-sm">⋯ Paylaş</button>
+      <a href="profile.html"><img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="Profil" class="avatar avatar-sm"></a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona" style="max-width: 720px;">
+        <!-- Makale başlık alanı -->
+        <article class="card-persona mb-4 overflow-hidden">
+          <img src="https://picsum.photos/720/400?random=article" alt="" class="w-100" style="max-height: 400px; object-fit: cover;">
+          <div class="card-body-persona">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <a href="profile.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37" alt="" class="avatar avatar-sm avatar-premium">
+                <span class="fw-bold">Elif Yılmaz</span>
+              </a>
+              <span class="badge-persona badge-premium">Premium</span>
+              <span class="text-secondary small">· 5 dk okuma</span>
+            </div>
+            <h1 class="h2 mb-3">Yazılımda Kariyer Yolculuğu</h1>
+            <p class="text-secondary small mb-0">12 Ocak 2025</p>
+          </div>
+        </article>
+
+        <!-- İçindekiler (uzun makalelerde) -->
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">İçindekiler</div>
+          <div class="card-body-persona">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><a href="#bolum1" class="text-decoration-none">1. Nereden başlamalı?</a></li>
+              <li class="mb-2"><a href="#bolum2" class="text-decoration-none">2. İlk iş deneyimi</a></li>
+              <li><a href="#bolum3" class="text-decoration-none">3. Sürekli öğrenme</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Makale gövde (rich text hissi) -->
+        <div class="card-persona mb-4">
+          <div class="card-body-persona article-body">
+            <h2 id="bolum1" class="h4 mt-4">1. Nereden başlamalı?</h2>
+            <p>Yazılım kariyerine adım atmak isteyenler için ilk soru genellikle “Nereden başlamalı?” oluyor. Ben de aynı soruyu sormuştum. Deneyimlerime göre, bir dil seçip temel algoritma ve veri yapılarına odaklanmak en sağlam başlangıç.</p>
+            <h2 id="bolum2" class="h4 mt-4">2. İlk iş deneyimi</h2>
+            <p>Staj ve junior pozisyonlar sadece teknik beceri değil, ekip çalışması ve iletişim de kazandırıyor. Açık kaynak projelerine katkı vermek portföy için çok değerli.</p>
+            <h2 id="bolum3" class="h4 mt-4">3. Sürekli öğrenme</h2>
+            <p>Teknoloji hızla değişiyor. Blog yazmak, konuşmacı olmak ve toplulukla paylaşmak hem öğrenmeyi pekiştiriyor hem de görünürlük sağlıyor.</p>
+          </div>
+        </div>
+
+        <!-- Etkileşim: beğeni, yorum, kaydet -->
+        <div class="card-persona mb-4">
+          <div class="card-body-persona">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button class="btn-persona btn-persona-secondary">♥ Beğen (120)</button>
+              <button class="btn-persona btn-persona-outline">💬 Yorum (45)</button>
+              <button class="btn-persona btn-persona-outline">🔖 Koleksiyona ekle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yorumlar -->
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">Yorumlar (45)</div>
+          <div class="card-body-persona">
+            <div class="d-flex gap-3 mb-3">
+              <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya" alt="" class="avatar avatar-sm">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <strong>Ahmet Kaya</strong>
+                  <span class="text-secondary small">2s önce</span>
+                </div>
+                <p class="mb-2">Çok faydalı bir yazı, teşekkürler. Özellikle açık kaynak vurgusu çok doğru.</p>
+                <button class="btn-persona btn-persona-ghost btn-persona-sm">Yanıtla</button>
+                <button class="btn-persona btn-persona-ghost btn-persona-sm">👍 Faydalı (12)</button>
+              </div>
+            </div>
+            <hr>
+            <div class="d-flex gap-3">
+              <img src="https://ui-avatars.com/api/?name=Zeynep+Arslan" alt="" class="avatar avatar-sm">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <strong>Zeynep Arslan</strong>
+                  <span class="text-secondary small">1s önce</span>
+                </div>
+                <p class="mb-0">Staj konusunda hangi firmaları önerirsiniz?</p>
+                <button class="btn-persona btn-persona-ghost btn-persona-sm mt-1">Yanıtla</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links"><a href="#">Hakkında</a><a href="#">Gizlilik</a></div>
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

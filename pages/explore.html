@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keşfet · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">◆ Persona</a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona active">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona">Profil</a>
+      <a href="notifications.html" class="nav-link-persona">Bildirimler</a>
+      <a href="saved.html" class="nav-link-persona">Kaydedilenler</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="create-post.html" class="btn-persona btn-persona-primary btn-persona-sm">Gönderi</a>
+      <a href="profile.html"><img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="Profil" class="avatar avatar-sm"></a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona">
+        <h1 class="mb-4">Keşfet</h1>
+
+        <!-- Sekmeler -->
+        <div class="tabs-persona mb-4">
+          <button type="button" class="tab-link active" data-tab="trending">Trending</button>
+          <button type="button" class="tab-link" data-tab="top">En İçerikler</button>
+          <button type="button" class="tab-link" data-tab="discussed">En Tartışılan</button>
+          <button type="button" class="tab-link" data-tab="categories">Kategoriler</button>
+          <button type="button" class="tab-link" data-tab="people">İnsanlar</button>
+        </div>
+
+        <!-- Filtreler -->
+        <div class="card-persona mb-4">
+          <div class="card-body-persona">
+            <div class="row g-3">
+              <div class="col-12 col-md-3">
+                <select class="form-control-persona form-select">
+                  <option>Kategori</option>
+                  <option>Yazılım</option>
+                  <option>Sağlık</option>
+                  <option>Eğitim</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-3">
+                <select class="form-control-persona form-select">
+                  <option>Şehir</option>
+                  <option>İstanbul</option>
+                  <option>Ankara</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-2">
+                <label class="d-flex align-items-center gap-2">
+                  <input type="checkbox"> Premium
+                </label>
+              </div>
+              <div class="col-12 col-md-2">
+                <label class="d-flex align-items-center gap-2">
+                  <input type="checkbox"> Verified
+                </label>
+              </div>
+              <div class="col-12 col-md-2">
+                <select class="form-control-persona form-select">
+                  <option>24 saat</option>
+                  <option>7 gün</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-persona">
+          <div class="col-main">
+            <!-- Trending içerik kartları -->
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-lg-4">
+                <a href="article-reader.html" class="text-decoration-none text-dark">
+                  <div class="card-persona card-persona-premium h-100">
+                    <div class="position-absolute top-0 end-0 m-2">
+                      <span class="badge-persona badge-premium">Premium</span>
+                    </div>
+                    <img src="https://picsum.photos/400/220?random=1" alt="" class="card-img-top" style="height:180px;object-fit:cover;">
+                    <div class="card-body-persona">
+                      <h3 class="h6 mb-2">Yazılımda Kariyer Yolculuğu</h3>
+                      <p class="text-secondary small mb-2">Elif Yılmaz · 5 dk okuma</p>
+                      <div class="d-flex gap-2 small text-secondary">
+                        <span>♥ 120</span>
+                        <span>💬 45</span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <a href="article-reader.html" class="text-decoration-none text-dark">
+                  <div class="card-persona h-100">
+                    <img src="https://picsum.photos/400/220?random=2" alt="" class="card-img-top" style="height:180px;object-fit:cover;">
+                    <div class="card-body-persona">
+                      <h3 class="h6 mb-2">Sağlıklı Yaşam İpuçları</h3>
+                      <p class="text-secondary small mb-2">Ahmet Kaya · 4 dk okuma</p>
+                      <div class="d-flex gap-2 small text-secondary">
+                        <span>♥ 89</span>
+                        <span>💬 23</span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-12 col-md-6 col-lg-4">
+                <a href="article-reader.html" class="text-decoration-none text-dark">
+                  <div class="card-persona h-100">
+                    <img src="https://picsum.photos/400/220?random=3" alt="" class="card-img-top" style="height:180px;object-fit:cover;">
+                    <div class="card-body-persona">
+                      <h3 class="h6 mb-2">Eğitimde Dijital Dönüşüm</h3>
+                      <p class="text-secondary small mb-2">Zeynep Arslan · 6 dk okuma</p>
+                      <div class="d-flex gap-2 small text-secondary">
+                        <span>♥ 67</span>
+                        <span>💬 18</span>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <aside class="col-side">
+            <div class="card-persona">
+              <div class="card-header-persona">Haftanın yükselenleri</div>
+              <div class="card-body-persona">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <span class="reputation-score">1</span>
+                  <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37" alt="" class="avatar avatar-premium">
+                  <div class="flex-grow-1">
+                    <a href="profile.html" class="text-decoration-none text-dark fw-bold">Elif Yılmaz</a>
+                    <span class="badge-persona badge-premium ms-1">Premium</span>
+                    <div class="text-secondary small">+240 takipçi</div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <span class="reputation-score">2</span>
+                  <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya" alt="" class="avatar">
+                  <div class="flex-grow-1">
+                    <a href="profile.html" class="text-decoration-none text-dark fw-bold">Ahmet Kaya</a>
+                    <div class="text-secondary small">+180 takipçi</div>
+                  </div>
+                </div>
+                <a href="#" class="btn-persona btn-persona-ghost btn-persona-sm w-100">Tüm listeyi gör</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links">
+        <a href="#">Hakkında</a>
+        <a href="#">Topluluk Kuralları</a>
+        <a href="#">Gizlilik</a>
+      </div>
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

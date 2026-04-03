@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bildirimler · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">◆ Persona</a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona">Profil</a>
+      <a href="notifications.html" class="nav-link-persona active">Bildirimler</a>
+      <a href="saved.html" class="nav-link-persona">Kaydedilenler</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html"><img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="Profil" class="avatar avatar-sm"></a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona" style="max-width: 640px;">
+        <h1 class="mb-4">Bildirimler</h1>
+
+        <!-- Bildirim listesi -->
+        <div class="card-persona">
+          <div class="list-group list-group-flush">
+            <a href="profile.html?user=1" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+              <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37" alt="" class="avatar avatar-sm flex-shrink-0">
+              <div class="flex-grow-1">
+                <strong>Elif Yılmaz</strong> gönderini beğendi.
+                <div class="text-secondary small">2s önce</div>
+              </div>
+            </a>
+            <a href="article-reader.html" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+              <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya" alt="" class="avatar avatar-sm flex-shrink-0">
+              <div class="flex-grow-1">
+                <strong>Ahmet Kaya</strong> yorumunda seni @kullanici etiketledi.
+                <div class="text-secondary small">5s önce</div>
+              </div>
+            </a>
+            <a href="profile.html?user=2" class="list-group-item list-group-item-action d-flex gap-3 py-3">
+              <img src="https://ui-avatars.com/api/?name=Zeynep+Arslan" alt="" class="avatar avatar-sm flex-shrink-0">
+              <div class="flex-grow-1">
+                <strong>Zeynep Arslan</strong> seni takip etmeye başladı.
+                <div class="text-secondary small">1d önce</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Boş state (gösterilmez, tasarım için) -->
+        <!--
+        <div class="empty-state mt-4">
+          <div class="empty-state-icon">🔔</div>
+          <h3 class="empty-state-title">Henüz bildirim yok</h3>
+          <p class="empty-state-text">Beğeni, yorum veya takip bildirimleri burada görünecek.</p>
+        </div>
+        -->
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links"><a href="#">Hakkında</a><a href="#">Gizlilik</a></div>
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

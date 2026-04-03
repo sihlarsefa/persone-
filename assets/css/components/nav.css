@@ -1,0 +1,290 @@
+/**
+ * Persona - Navbar & navigasyon
+ * Sabit navbar, linkler, arama, mobil menü
+ */
+
+.navbar-persona {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-navbar);
+  z-index: var(--z-navbar);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  .navbar-persona {
+    height: var(--navbar-height-lg);
+    padding: 0 var(--space-6);
+  }
+}
+
+/* -----------------------------------------------------------------------
+   BRAND
+   ----------------------------------------------------------------------- */
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  text-decoration: none;
+  letter-spacing: var(--letter-spacing-tight);
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.navbar-brand:hover {
+  color: var(--color-primary-800);
+}
+
+.navbar-brand:focus-visible {
+  outline: 2px solid var(--color-secondary-400);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.navbar-brand-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: var(--radius-lg);
+  color: white;
+  font-size: 1rem;
+}
+
+/* -----------------------------------------------------------------------
+   NAV LINKS
+   ----------------------------------------------------------------------- */
+.navbar-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .navbar-nav {
+    display: flex;
+  }
+}
+
+.nav-link-persona {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  transition: color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.nav-link-persona:hover {
+  color: var(--color-text-primary);
+  background: var(--color-neutral-100);
+}
+
+.nav-link-persona.active {
+  color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+
+.nav-link-persona:focus-visible {
+  outline: 2px solid var(--color-secondary-400);
+  outline-offset: 2px;
+}
+
+.nav-link-persona .nav-link-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
+}
+
+/* -----------------------------------------------------------------------
+   SEARCH (navbar içi)
+   ----------------------------------------------------------------------- */
+.navbar-search {
+  display: none;
+  flex: 1;
+  max-width: 400px;
+  margin: 0 var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .navbar-search {
+    display: block;
+  }
+}
+
+.navbar-search-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-neutral-100);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.navbar-search-inner:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-secondary-200);
+  box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
+}
+
+.navbar-search-inner svg {
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+}
+
+.navbar-search-inner input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.navbar-search-inner input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.navbar-search-inner input:focus {
+  outline: none;
+}
+
+/* -----------------------------------------------------------------------
+   ACTIONS (sağ taraf)
+   ----------------------------------------------------------------------- */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navbar-actions .avatar {
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------------------
+   MOBİL MENÜ TOGGLE
+   ----------------------------------------------------------------------- */
+.navbar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.navbar-toggle:hover {
+  background: var(--color-neutral-100);
+}
+
+/* Navbar: sidebar collapse butonu (masaüstü - menüyü daralt/genişlet) */
+.navbar-sidebar-collapse-btn {
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin-right: var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.navbar-sidebar-collapse-btn:hover {
+  background: var(--color-neutral-100);
+  color: var(--color-text-primary);
+}
+
+.navbar-sidebar-collapse-btn .icon-expand {
+  display: none;
+}
+
+body.sidebar-collapsed .navbar-sidebar-collapse-btn .icon-collapse {
+  display: none;
+}
+
+body.sidebar-collapsed .navbar-sidebar-collapse-btn .icon-expand {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .navbar-toggle {
+    display: none;
+  }
+}
+
+/* Mobil açık menü */
+@media (max-width: 767px) {
+  .navbar-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    gap: 0;
+  }
+
+  .navbar-nav.show {
+    display: flex;
+  }
+
+  .nav-link-persona {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .navbar-actions .btn-persona:not(.avatar-link) {
+    display: none;
+  }
+}
+
+.avatar-link {
+  display: flex;
+  align-items: center;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  transition: opacity var(--transition-fast);
+}
+
+.avatar-link:hover {
+  opacity: 0.9;
+}

@@ -1,0 +1,467 @@
+/**
+ * Persona - Sol sidebar (açılır kapanır, modern)
+ * Collapse: dar modda sadece ikonlar, geniş modda tam menü
+ */
+
+.app-sidebar {
+  display: none;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: calc(100vh - var(--navbar-height));
+  background: linear-gradient(180deg, var(--color-neutral-50) 0%, var(--color-surface) 100%);
+  border-right: 1px solid var(--color-neutral-200);
+  box-shadow: 1px 0 0 0 rgba(255, 255, 255, 0.8) inset;
+  flex-shrink: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width var(--transition-smooth), min-width var(--transition-smooth), background var(--transition-smooth);
+  z-index: var(--z-sticky);
+}
+
+@media (min-width: 768px) {
+  .app-sidebar {
+    height: calc(100vh - var(--navbar-height-lg));
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-sidebar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    top: var(--navbar-height-lg);
+  }
+}
+
+/* Kapalı (collapsed) mod: sadece ikonlar */
+.app-sidebar.is-collapsed {
+  width: var(--sidebar-width-collapsed);
+  min-width: var(--sidebar-width-collapsed);
+}
+
+.app-sidebar.is-collapsed .app-sidebar-link-text,
+.app-sidebar.is-collapsed .app-sidebar-brand-text,
+.app-sidebar.is-collapsed .app-sidebar-user-info,
+.app-sidebar.is-collapsed .app-sidebar-collapse-label {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-section,
+.app-sidebar.is-collapsed .app-sidebar-divider {
+  display: none !important;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-brand,
+.app-sidebar.is-collapsed .app-sidebar-link,
+.app-sidebar.is-collapsed .app-sidebar-user {
+  justify-content: center;
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+.app-sidebar.is-collapsed .app-sidebar-link {
+  padding: var(--space-3);
+}
+
+.app-sidebar.is-collapsed .app-sidebar-inner {
+  padding: var(--space-3) var(--space-2);
+}
+
+.app-sidebar.is-collapsed .app-sidebar-collapse-btn .icon-expand {
+  display: block;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-collapse-btn .icon-collapse {
+  display: none;
+}
+
+/* Mobil: overlay */
+.app-sidebar.is-open {
+  display: flex;
+  position: fixed;
+  left: 0;
+  top: var(--navbar-height);
+  height: calc(100vh - var(--navbar-height));
+  z-index: var(--z-modal);
+  box-shadow: var(--shadow-2xl);
+}
+
+@media (min-width: 768px) {
+  .app-sidebar.is-open {
+    top: var(--navbar-height-lg);
+    height: calc(100vh - var(--navbar-height-lg));
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-sidebar.is-open {
+    box-shadow: none;
+  }
+}
+
+.app-sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: var(--space-4) var(--space-3);
+  transition: padding var(--transition-smooth);
+}
+
+/* Üst satır: logo + collapse butonu */
+.app-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  min-width: 0;
+}
+
+.app-sidebar-header .app-sidebar-brand {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.app-sidebar-collapse-btn-top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.app-sidebar-collapse-btn-top:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-neutral-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-sidebar-collapse-btn-top .icon-expand {
+  display: none;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-collapse-btn-top .icon-collapse {
+  display: none;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-collapse-btn-top .icon-expand {
+  display: block;
+}
+
+.app-sidebar.is-collapsed .app-sidebar-header {
+  justify-content: center;
+}
+
+/* Logo */
+.app-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), padding var(--transition-smooth);
+}
+
+.app-sidebar-brand:hover {
+  background: var(--color-primary-50);
+  color: var(--color-primary-800);
+}
+
+.app-sidebar-brand-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--color-primary-600) 0%, var(--color-secondary-600) 100%);
+  border-radius: var(--radius-lg);
+  color: white;
+  font-size: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(11, 27, 58, 0.2);
+}
+
+.app-sidebar-brand-text {
+  white-space: nowrap;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+/* Nav link */
+.app-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin-bottom: var(--space-4);
+}
+
+.app-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-xl);
+  transition: background var(--transition-fast), color var(--transition-fast), padding var(--transition-smooth);
+}
+
+.app-sidebar-link:hover {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.app-sidebar-link.active {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 0 0 1px rgba(63, 107, 171, 0.15);
+}
+
+.app-sidebar-link.active:hover {
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
+}
+
+.app-sidebar-link svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+.app-sidebar-link-text {
+  white-space: nowrap;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+/* Bölüm */
+.app-sidebar-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: color var(--transition-fast), background var(--transition-fast);
+  border-radius: var(--radius-lg);
+}
+
+.app-sidebar-section-title:hover {
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.app-sidebar-section-title .chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  transition: transform var(--transition-fast);
+}
+
+.app-sidebar-section.collapsed .chevron {
+  transform: rotate(-90deg);
+}
+
+.app-sidebar-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.app-sidebar-section.collapsed .app-sidebar-section-content {
+  display: none;
+}
+
+.app-sidebar-section-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.app-sidebar-section-link:hover {
+  background: var(--color-primary-50);
+  color: var(--color-text-primary);
+}
+
+.app-sidebar-section-link svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+}
+
+.app-sidebar-section-link .tag {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-premium-600);
+  background: var(--color-premium-100);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.app-sidebar-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-neutral-200) 10%, var(--color-neutral-200) 90%, transparent 100%);
+  margin: var(--space-3) 0;
+  opacity: 0.9;
+  transition: margin var(--transition-smooth), opacity var(--transition-base);
+}
+
+/* Collapse butonu */
+
+.app-sidebar-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.app-sidebar-collapse-btn:hover {
+  background: var(--color-neutral-100);
+  color: var(--color-text-primary);
+}
+
+.app-sidebar-collapse-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.app-sidebar-collapse-btn .icon-expand {
+  display: none;
+}
+
+/* Footer kullanıcı */
+.app-sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-neutral-200);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.app-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), padding var(--transition-smooth);
+}
+
+.app-sidebar-user:hover {
+  background: var(--color-primary-50);
+}
+
+.app-sidebar-user-avatar {
+  flex-shrink: 0;
+}
+
+.app-sidebar-user-info {
+  flex: 1;
+  min-width: 0;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.app-sidebar-user-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-sidebar-user-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* Main content: sidebar genişliğine göre kayar, taşma olmaz */
+.has-app-sidebar .app-body {
+  padding-left: 0;
+}
+
+@media (min-width: 1024px) {
+  .has-app-sidebar .main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    max-width: calc(100% - var(--sidebar-width));
+  }
+
+  .has-app-sidebar.sidebar-collapsed .main-content {
+    margin-left: var(--sidebar-width-collapsed);
+    width: calc(100% - var(--sidebar-width-collapsed));
+    max-width: calc(100% - var(--sidebar-width-collapsed));
+  }
+}
+
+.app-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: calc(var(--z-modal) - 1);
+}
+
+.app-sidebar-backdrop.is-visible {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .app-sidebar-backdrop {
+    display: none !important;
+  }
+}

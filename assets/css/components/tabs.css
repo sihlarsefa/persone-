@@ -1,0 +1,62 @@
+/**
+ * Persona - Sekmeler
+ * Tab bar, tab link, aktif durum
+ */
+
+.tabs-persona {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 2px solid var(--color-border);
+  overflow-x: auto;
+  padding-bottom: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabs-persona::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast),
+              background var(--transition-fast);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.tab-link:hover {
+  color: var(--color-text-primary);
+  background: var(--color-neutral-50);
+}
+
+.tab-link.active {
+  color: var(--color-secondary-600);
+  border-bottom-color: var(--color-secondary-500);
+  background: transparent;
+}
+
+.tab-link:focus-visible {
+  outline: 2px solid var(--color-secondary-400);
+  outline-offset: 2px;
+}
+
+.tab-pane-persona {
+  padding-top: var(--space-5);
+}
+
+.tab-pane-persona.d-none {
+  display: none !important;
+}

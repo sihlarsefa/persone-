@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akış · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="app-layout has-app-sidebar">
+  <script>
+    (function(){ window.scrollTo(0,0); if(history.scrollRestoration) history.scrollRestoration='manual'; })();
+  </script>
+  <!-- Navbar (üst bar: sidebar toggle, logo, arama, aksiyonlar) -->
+  <nav class="navbar-persona">
+    <button type="button" class="navbar-toggle navbar-sidebar-toggle d-lg-none" data-sidebar-toggle aria-label="Menü aç">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <button type="button" class="navbar-sidebar-collapse-btn d-none d-lg-flex" data-sidebar-collapse aria-label="Menüyü daralt" title="Menüyü daralt / genişlet">
+      <svg class="icon-collapse" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      <svg class="icon-expand" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <span class="navbar-brand-icon">P</span>
+      <span class="d-none d-md-inline">Persona</span>
+    </a>
+    <div class="navbar-search">
+      <div class="navbar-search-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" placeholder="Ara..." aria-label="Ara">
+      </div>
+    </div>
+    <div class="navbar-nav d-none d-lg-flex" id="navbarNav">
+      <a href="pages/create-post.html" class="btn-persona btn-persona-primary btn-persona-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        Gönderi
+      </a>
+      <a href="pages/profile.html" class="avatar-link">
+        <img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff&size=80" alt="Profil" class="avatar avatar-sm">
+      </a>
+    </div>
+  </nav>
+
+  <!-- Sol sidebar (Instagram / Reddit tarzı) -->
+  <div class="app-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="app-sidebar" id="appSidebar" aria-label="Ana menü">
+    <div class="app-sidebar-inner">
+      <div class="app-sidebar-header">
+        <a href="index.html" class="app-sidebar-brand">
+          <span class="app-sidebar-brand-icon">P</span>
+          <span class="app-sidebar-brand-text">Persona</span>
+        </a>
+        <button type="button" class="app-sidebar-collapse-btn app-sidebar-collapse-btn-top" data-sidebar-collapse aria-label="Menüyü daralt" title="Menüyü daralt">
+          <svg class="icon-collapse" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          <svg class="icon-expand" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <nav class="app-sidebar-nav" aria-label="Navigasyon">
+        <a href="index.html" class="app-sidebar-link active" title="Ana sayfa">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="app-sidebar-link-text">Ana sayfa</span>
+        </a>
+        <a href="pages/explore.html" class="app-sidebar-link" title="Keşfet">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span class="app-sidebar-link-text">Keşfet</span>
+        </a>
+        <a href="pages/profile.html" class="app-sidebar-link" title="Profil">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="app-sidebar-link-text">Profil</span>
+        </a>
+        <a href="pages/notifications.html" class="app-sidebar-link" title="Bildirimler">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="app-sidebar-link-text">Bildirimler</span>
+        </a>
+        <a href="pages/saved.html" class="app-sidebar-link" title="Kaydedilenler">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="app-sidebar-link-text">Kaydedilenler</span>
+        </a>
+      </nav>
+      <div class="app-sidebar-divider"></div>
+      <div class="app-sidebar-section" id="sidebarResources">
+        <button type="button" class="app-sidebar-section-title w-100 d-flex align-items-center gap-2" data-section-toggle aria-expanded="true">
+          <span>Kaynaklar</span>
+          <svg class="chevron ms-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="app-sidebar-section-content">
+          <a href="#" class="app-sidebar-section-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            Persona hakkında
+          </a>
+          <a href="#" class="app-sidebar-section-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            Topluluk kuralları
+          </a>
+          <a href="#" class="app-sidebar-section-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Gizlilik politikası
+          </a>
+          <a href="#" class="app-sidebar-section-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21c0 .5.5 1 1 1h4c.5 0 1-.5 1-1v-1a2 2 0 0 0-2-2H11a2 2 0 0 0-2 2v1z"/><path d="M12 2a4 4 0 0 0-4 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V6a4 4 0 0 0-4-4z"/></svg>
+            Yardım merkezi
+          </a>
+          <a href="#" class="app-sidebar-section-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Premium
+            <span class="tag">BETA</span>
+          </a>
+        </div>
+      </div>
+      <div class="app-sidebar-divider"></div>
+      <div class="app-sidebar-footer">
+        <a href="pages/profile.html" class="app-sidebar-user" title="Profilim">
+          <img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff&size=80" alt="" class="avatar avatar-sm app-sidebar-user-avatar">
+          <div class="app-sidebar-user-info">
+            <span class="app-sidebar-user-name">Profilim</span>
+            <span class="app-sidebar-user-meta">Hesabı görüntüle</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona">
+        <div class="feed-layout">
+          <div class="feed-col feed-col-main">
+            <!-- Öne çıkan: Yüksek puanlı & rozetli insanlar -->
+            <section class="featured-people mb-4 animate-fade-in-up" aria-label="Öne çıkan insanlar">
+              <div class="card-persona overflow-hidden">
+                <div class="card-header-persona d-flex align-items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <span>Öne çıkan insanlar</span>
+                  <span class="text-muted text-xs ms-auto">Yüksek puan · Rozetli · Hakkında puanla ve yorum yap</span>
+                </div>
+                <div class="featured-people-grid">
+                  <a href="pages/profile.html?user=1#puanla" class="featured-person-card card-persona-premium">
+                    <div class="featured-person-avatar-wrap">
+                      <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37&color=0B1B3A&size=96" alt="" class="avatar avatar-lg avatar-premium">
+                      <span class="featured-person-score reputation-score"><span class="score-value">92</span><span class="score-max">/100</span></span>
+                    </div>
+                    <div class="featured-person-name">Elif Yılmaz</div>
+                    <div class="featured-person-meta">Yazılımcı · İstanbul</div>
+                    <div class="featured-person-badges">
+                      <span class="badge-persona badge-premium">Premium</span>
+                      <span class="badge-persona badge-verified">Verified</span>
+                      <span class="badge-persona badge-trusted">Trusted</span>
+                    </div>
+                    <div class="featured-person-actions">
+                      <span class="btn-persona btn-persona-outline btn-persona-sm btn-persona-block">Puanla</span>
+                      <span class="btn-persona btn-persona-ghost btn-persona-sm btn-persona-block">Yorum yap</span>
+                    </div>
+                  </a>
+                  <a href="pages/profile.html?user=2#puanla" class="featured-person-card card-persona">
+                    <div class="featured-person-avatar-wrap">
+                      <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya&background=3F51B5&color=fff&size=96" alt="" class="avatar avatar-lg">
+                      <span class="featured-person-score reputation-score"><span class="score-value">85</span><span class="score-max">/100</span></span>
+                    </div>
+                    <div class="featured-person-name">Ahmet Kaya</div>
+                    <div class="featured-person-meta">Doktor · Ankara</div>
+                    <div class="featured-person-badges">
+                      <span class="badge-persona badge-verified">Verified</span>
+                      <span class="badge-persona badge-trusted">Trusted</span>
+                    </div>
+                    <div class="featured-person-actions">
+                      <span class="btn-persona btn-persona-outline btn-persona-sm btn-persona-block">Puanla</span>
+                      <span class="btn-persona btn-persona-ghost btn-persona-sm btn-persona-block">Yorum yap</span>
+                    </div>
+                  </a>
+                  <a href="pages/profile.html?user=3#puanla" class="featured-person-card card-persona">
+                    <div class="featured-person-avatar-wrap">
+                      <img src="https://ui-avatars.com/api/?name=Zeynep+Arslan&background=16A34A&color=fff&size=96" alt="" class="avatar avatar-lg">
+                      <span class="featured-person-score reputation-score"><span class="score-value">78</span><span class="score-max">/100</span></span>
+                    </div>
+                    <div class="featured-person-name">Zeynep Arslan</div>
+                    <div class="featured-person-meta">Tasarımcı · İzmir</div>
+                    <div class="featured-person-badges">
+                      <span class="badge-persona badge-influential">Influential</span>
+                    </div>
+                    <div class="featured-person-actions">
+                      <span class="btn-persona btn-persona-outline btn-persona-sm btn-persona-block">Puanla</span>
+                      <span class="btn-persona btn-persona-ghost btn-persona-sm btn-persona-block">Yorum yap</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <!-- Composer – küçük, kartlarla aynı hizada -->
+            <div class="post-composer post-composer-compact mb-4 animate-fade-in-up" onclick="location.href='pages/create-post.html'" style="cursor:pointer;">
+              <div class="post-composer-inner">
+                <div class="post-composer-avatar">
+                  <img src="https://ui-avatars.com/api/?name=Sen&background=3F51B5&color=fff&size=80" alt="" class="avatar avatar-md">
+                </div>
+                <div class="post-composer-input-wrap">
+                  <input type="text" class="post-composer-input" placeholder="Ne paylaşmak istiyorsun? #etiket" readonly>
+                </div>
+              </div>
+            </div>
+
+            <!-- Post 1 - Premium (yüksek puanlı, rozetli) -->
+            <article class="post-card card-persona card-persona-premium mb-4 stagger-children">
+              <div class="post-card-header">
+                <a href="pages/profile.html?user=1" class="post-card-header-link">
+                  <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37&color=0B1B3A&size=80" alt="" class="avatar avatar-md avatar-premium">
+                  <div class="post-card-header-meta">
+                    <div class="post-card-header-name-row">
+                      <span class="post-card-header-name">Elif Yılmaz</span>
+                      <span class="post-card-header-badges">
+                        <span class="badge-persona badge-premium">Premium</span>
+                        <span class="badge-persona badge-verified">Verified</span>
+                        <span class="reputation-score reputation-score-inline"><span class="score-value">92</span><span class="score-max">/100</span></span>
+                      </span>
+                      <span class="text-muted" style="font-size: var(--font-size-xs);">· 2s</span>
+                    </div>
+                    <span class="post-card-header-sub">Yazılımcı · İstanbul</span>
+                    <a href="pages/profile.html?user=1#puanla" class="post-card-rate-link text-xs mt-1">Bu kişiyi puanla · Hakkında yorum yap</a>
+                  </div>
+                </a>
+                <div class="post-card-header-actions">
+                  <button type="button" class="btn-persona btn-persona-ghost btn-persona-icon btn-persona-sm" aria-label="Daha fazla">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="post-card-body">
+                <p class="post-card-text">Bugün takım ile birlikte yeni bir projeye başladık. Açık kaynak topluluğuna katkı sunmak gerçekten motive ediyor. #yazilim #acikkaynak</p>
+                <div class="post-card-image-wrap">
+                  <img src="https://picsum.photos/600/320?random=1" alt="Post" class="post-card-image">
+                </div>
+              </div>
+              <div class="post-card-actions">
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span class="action-count">24</span>
+                </button>
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span class="action-count">8</span>
+                </button>
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  Kaydet
+                </button>
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                  Paylaş
+                </button>
+              </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card card-persona mb-4 stagger-children">
+              <div class="post-card-header">
+                <a href="pages/profile.html?user=2" class="post-card-header-link">
+                  <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya&background=3F51B5&color=fff&size=80" alt="" class="avatar avatar-md">
+                  <div class="post-card-header-meta">
+                    <div class="post-card-header-name-row">
+                      <span class="post-card-header-name">Ahmet Kaya</span>
+                      <span class="badge-persona badge-verified">Verified</span>
+                      <span class="reputation-score reputation-score-inline"><span class="score-value">85</span><span class="score-max">/100</span></span>
+                      <span class="text-muted" style="font-size: var(--font-size-xs);">· 1s</span>
+                    </div>
+                    <span class="post-card-header-sub">Doktor · Ankara</span>
+                    <a href="pages/profile.html?user=2#puanla" class="post-card-rate-link text-xs mt-1">Bu kişiyi puanla · Hakkında yorum yap</a>
+                  </div>
+                </a>
+                <div class="post-card-header-actions">
+                  <button type="button" class="btn-persona btn-persona-ghost btn-persona-icon btn-persona-sm" aria-label="Daha fazla">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="post-card-body">
+                <p class="post-card-text mb-0">Sağlıklı yaşam için küçük bir ipucu: Her gün 10 dakika yürüyüş bile fark yaratır. Kendinize iyi bakın.</p>
+              </div>
+              <div class="post-card-actions">
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span class="action-count">12</span>
+                </button>
+                <button type="button" class="post-card-action-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span class="action-count">3</span>
+                </button>
+                <button type="button" class="post-card-action-btn">Kaydet</button>
+                <button type="button" class="post-card-action-btn">Paylaş</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="feed-col feed-col-side">
+            <!-- Persona'da yap – Reddit/Instagram/X tarzı hızlı işlemler -->
+            <div class="sidebar-widget sidebar-widget-quick">
+              <div class="sidebar-quick-header">
+                <span class="sidebar-quick-title">Persona'da yap</span>
+                <span class="sidebar-quick-sub">Paylaş, keşfet, puanla</span>
+              </div>
+              <div class="sidebar-widget-body sidebar-quick-body">
+                <a href="pages/create-post.html" class="sidebar-quick-cta btn-persona btn-persona-primary btn-persona-sm w-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  Paylaşım yap
+                </a>
+                <div class="sidebar-quick-grid">
+                  <a href="pages/explore.html" class="sidebar-quick-tile" title="Keşfet">
+                    <span class="sidebar-quick-tile-icon sidebar-quick-tile-icon-explore">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </span>
+                    <span class="sidebar-quick-tile-label">Keşfet</span>
+                  </a>
+                  <a href="pages/notifications.html" class="sidebar-quick-tile" title="Bildirimler">
+                    <span class="sidebar-quick-tile-icon sidebar-quick-tile-icon-notif">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    </span>
+                    <span class="sidebar-quick-tile-label">Bildirimler</span>
+                  </a>
+                  <a href="pages/profile.html" class="sidebar-quick-tile" title="Profilim">
+                    <span class="sidebar-quick-tile-icon sidebar-quick-tile-icon-profile">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </span>
+                    <span class="sidebar-quick-tile-label">Profilim</span>
+                  </a>
+                  <a href="pages/saved.html" class="sidebar-quick-tile" title="Kaydedilenler">
+                    <span class="sidebar-quick-tile-icon sidebar-quick-tile-icon-saved">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                    </span>
+                    <span class="sidebar-quick-tile-label">Kaydedilen</span>
+                  </a>
+                </div>
+                <div class="sidebar-quick-extra">
+                  <a href="pages/explore.html?tab=people" class="sidebar-quick-extra-link">Öne çıkan profiller</a>
+                  <span class="sidebar-quick-extra-dot">·</span>
+                  <a href="pages/profile.html#puanlamalar" class="sidebar-quick-extra-link">Puanlamalarım</a>
+                </div>
+              </div>
+            </div>
+            <div class="sidebar-widget sidebar-widget-highlight">
+              <div class="sidebar-widget-header d-flex align-items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Yüksek puanlı insanlar
+              </div>
+              <div class="sidebar-widget-body">
+                <a href="pages/profile.html?user=1#puanla" class="user-suggestion-row user-suggestion-row-rated">
+                  <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37&color=0B1B3A" alt="" class="avatar avatar-sm avatar-premium">
+                  <div class="user-suggestion-info">
+                    <span class="user-suggestion-name">Elif Yılmaz</span>
+                    <span class="user-suggestion-meta d-flex align-items-center gap-2">
+                      <span class="reputation-score"><span class="score-value">92</span><span class="score-max">/100</span></span>
+                      <span class="badge-persona badge-premium badge-persona-sm">Premium</span>
+                    </span>
+                  </div>
+                  <span class="text-xs text-muted">Puanla</span>
+                </a>
+                <a href="pages/profile.html?user=2#puanla" class="user-suggestion-row user-suggestion-row-rated">
+                  <img src="https://ui-avatars.com/api/?name=Ahmet+Kaya&background=3F51B5&color=fff" alt="" class="avatar avatar-sm">
+                  <div class="user-suggestion-info">
+                    <span class="user-suggestion-name">Ahmet Kaya</span>
+                    <span class="user-suggestion-meta d-flex align-items-center gap-2">
+                      <span class="reputation-score"><span class="score-value">85</span><span class="score-max">/100</span></span>
+                      <span class="badge-persona badge-verified badge-persona-sm">Verified</span>
+                    </span>
+                  </div>
+                  <span class="text-xs text-muted">Puanla</span>
+                </a>
+                <a href="pages/explore.html?tab=people" class="btn-persona btn-persona-ghost btn-persona-sm w-100 mt-2">Tümünü gör</a>
+              </div>
+            </div>
+            <div class="sidebar-widget">
+              <div class="sidebar-widget-header">Trendler</div>
+              <div class="sidebar-widget-body">
+                <ul class="sidebar-widget-list">
+                  <li><a href="#"><span># yazilim</span><span class="count">1.2K</span></a></li>
+                  <li><a href="#"><span># saglik</span><span class="count">890</span></a></li>
+                  <li><a href="#"><span># egitim</span><span class="count">654</span></a></li>
+                  <li><a href="#"><span># tasarim</span><span class="count">432</span></a></li>
+                </ul>
+                <a href="pages/explore.html" class="btn-persona btn-persona-ghost btn-persona-sm w-100 mt-3">Tümünü gör</a>
+              </div>
+            </div>
+            <div class="sidebar-widget">
+              <div class="sidebar-widget-header">Takip önerileri</div>
+              <div class="sidebar-widget-body">
+                <div class="user-suggestion-row">
+                  <img src="https://ui-avatars.com/api/?name=Mehmet+Demir&background=6B7280&color=fff" alt="" class="avatar avatar-sm">
+                  <div class="user-suggestion-info">
+                    <span class="user-suggestion-name">Mehmet Demir</span>
+                    <span class="user-suggestion-meta">Avukat · <span class="reputation-score"><span class="score-value">72</span>/100</span></span>
+                  </div>
+                  <button class="btn-persona btn-persona-primary btn-persona-sm user-suggestion-action">Takip</button>
+                </div>
+                <div class="user-suggestion-row">
+                  <img src="https://ui-avatars.com/api/?name=Zeynep+Arslan&background=3F51B5&color=fff" alt="" class="avatar avatar-sm">
+                  <div class="user-suggestion-info">
+                    <span class="user-suggestion-name">Zeynep Arslan</span>
+                    <span class="user-suggestion-meta">Tasarımcı · <span class="reputation-score"><span class="score-value">78</span>/100</span></span>
+                  </div>
+                  <button class="btn-persona btn-persona-primary btn-persona-sm user-suggestion-action">Takip</button>
+                </div>
+                <a href="pages/explore.html?tab=people" class="btn-persona btn-persona-ghost btn-persona-sm w-100 mt-2">Daha fazla öneri</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links">
+        <a href="#">Hakkında</a>
+        <a href="#">Topluluk Kuralları</a>
+        <a href="#">Gizlilik</a>
+        <a href="#">İletişim</a>
+      </div>
+      <span class="footer-copy">© Persona · İnsan odaklı sosyal platform</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+/**
+ * Persona - Layout & Grid
+ * App layout, main content, sidebar, feed grid
+ */
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app-layout .app-body {
+  overflow-x: hidden;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  padding-top: var(--navbar-height);
+}
+
+@media (min-width: 768px) {
+  .app-body {
+    padding-top: var(--navbar-height-lg);
+  }
+}
+
+/* Sol sidebar varken main content sağa kayar */
+.has-app-sidebar .app-body {
+  display: block;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: var(--space-6) 0;
+  transition: margin-left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding: var(--space-8) 0;
+  }
+}
+
+/* ==========================================================================
+   FEED LAYOUT (3 kolon: sol boşluk | feed | sidebar)
+   ========================================================================== */
+.feed-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--content-gap);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .feed-layout {
+    grid-template-columns: 1fr minmax(0, var(--feed-max-width)) 1fr;
+  }
+}
+
+@media (min-width: 1280px) {
+  .main-content .container-persona {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* 1024–1279: sağ sidebar yok, taşma olmasın */
+@media (min-width: 1024px) {
+  .feed-layout {
+    gap: var(--space-6);
+  }
+}
+
+/* 1280+ : 2 kolon – feed alanı tam genişlik, içerik ortada; sağ sidebar sabit */
+@media (min-width: 1280px) {
+  .feed-layout {
+    grid-template-columns: 1fr minmax(0, var(--sidebar-width));
+    column-gap: var(--space-4);
+    row-gap: var(--space-6);
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.feed-col {
+  min-width: 0;
+}
+
+.feed-col-main {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .feed-col-main {
+    grid-column: 2;
+  }
+}
+
+/* 1280+ : feed kolonu 1; içerik ortada, max 600px – solda gereksiz boşluk yok */
+@media (min-width: 1280px) {
+  .feed-col-main {
+    grid-column: 1;
+    max-width: var(--feed-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+}
+
+.feed-col-side {
+  display: none;
+}
+
+/* Sağ sidebar sadece geniş ekranda (taşma olmasın diye 1280px+) */
+@media (min-width: 1280px) {
+  .feed-col-side {
+    display: block;
+    grid-column: 2;
+    position: sticky;
+    top: calc(var(--navbar-height-lg) + var(--space-6));
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   SIDEBAR WIDGET
+   ========================================================================== */
+.sidebar-widget {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+  min-width: 0;
+}
+
+.feed-col-side .sidebar-widget {
+  max-width: 100%;
+}
+
+/* Persona'da yap – Reddit/Instagram/X tarzı sağ sidebar üst alan */
+.sidebar-widget-quick {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.sidebar-quick-header {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  border-bottom: none;
+}
+
+.sidebar-quick-title {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.sidebar-quick-sub {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.sidebar-quick-body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sidebar-quick-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.sidebar-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.sidebar-quick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-quick-tile:hover {
+  background: var(--color-neutral-50);
+  color: var(--color-primary-700);
+  transform: translateY(-1px);
+}
+
+.sidebar-quick-tile-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  color: white;
+  flex-shrink: 0;
+}
+
+.sidebar-quick-tile-icon-explore { background: linear-gradient(135deg, var(--color-secondary-500), var(--color-secondary-700)); }
+.sidebar-quick-tile-icon-notif { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.sidebar-quick-tile-icon-profile { background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700)); }
+.sidebar-quick-tile-icon-saved { background: linear-gradient(135deg, #10b981, #059669); }
+
+.sidebar-quick-tile-label {
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.sidebar-quick-extra {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.sidebar-quick-extra-link {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sidebar-quick-extra-link:hover {
+  color: var(--color-primary-600);
+}
+
+.sidebar-quick-extra-dot {
+  color: var(--color-neutral-400);
+  font-size: var(--font-size-xs);
+}
+
+.sidebar-widget:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-widget-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.sidebar-widget-body {
+  padding: var(--space-4) var(--space-5);
+}
+
+.sidebar-widget-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-widget-list li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-widget-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.sidebar-widget-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sidebar-widget-list a:hover {
+  color: var(--color-secondary-600);
+}
+
+.sidebar-widget-list .count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ==========================================================================
+   USER SUGGESTION ROW (takip önerisi)
+   ========================================================================== */
+.user-suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.user-suggestion-row:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.user-suggestion-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-suggestion-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.user-suggestion-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-suggestion-action {
+  flex-shrink: 0;
+}

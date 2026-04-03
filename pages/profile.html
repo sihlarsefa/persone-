@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">
+      <span class="navbar-brand-icon">P</span>
+      <span>Persona</span>
+    </a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona active">Profil</a>
+      <a href="notifications.html" class="nav-link-persona">Bildirimler</a>
+      <a href="saved.html" class="nav-link-persona">Kaydedilenler</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html" class="btn-persona btn-persona-outline btn-persona-sm">Profil düzenle</a>
+      <a href="profile.html"><img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="Profil" class="avatar avatar-sm"></a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona">
+        <!-- Profil üst: kapak + avatar + bilgi -->
+        <div class="card-persona card-persona-premium mb-4 overflow-hidden">
+          <div class="profile-cover" style="background-image:url('https://picsum.photos/1320/280?random=profile');"></div>
+          <div class="card-body-persona pt-0">
+            <div class="d-flex flex-column flex-md-row align-items-start gap-3">
+              <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&size=128&background=D4AF37&color=0B1B3A" alt="" class="avatar avatar-xl avatar-premium mt-n4" style="margin-top: -3rem !important;">
+              <div class="flex-grow-1">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <h1 class="h2 mb-0">Elif Yılmaz</h1>
+                  <span class="badge-persona badge-premium">Premium</span>
+                  <span class="badge-persona badge-verified">Verified</span>
+                  <span class="badge-persona badge-trusted">Trusted</span>
+                </div>
+                <p class="text-secondary mb-2">@elifyilmaz</p>
+                <p class="mb-2">Yazılımcı · İstanbul · Full-stack developer, açık kaynak sever.</p>
+                <div class="d-flex flex-wrap gap-3 small text-secondary mb-2">
+                  <span>📍 İstanbul</span>
+                  <span>🔗 elifyilmaz.dev</span>
+                </div>
+                <div class="d-flex gap-3 mb-3">
+                  <button class="btn-persona btn-persona-primary">Takip et</button>
+                  <button class="btn-persona btn-persona-outline">Mesaj</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- İstatistikler -->
+            <div class="row g-3 mt-2 pt-3 border-top">
+              <div class="col-6 col-md">
+                <div class="text-center">
+                  <div class="h4 mb-0 text-primary">1.2K</div>
+                  <div class="small text-secondary">Takipçi</div>
+                </div>
+              </div>
+              <div class="col-6 col-md">
+                <div class="text-center">
+                  <div class="h4 mb-0 text-primary">24.5K</div>
+                  <div class="small text-secondary">Profil görüntülenme</div>
+                </div>
+              </div>
+              <div class="col-6 col-md">
+                <div class="text-center">
+                  <div class="h4 mb-0 text-primary">8.1K</div>
+                  <div class="small text-secondary">İçerik okunma</div>
+                </div>
+              </div>
+              <div class="col-6 col-md">
+                <div class="text-center">
+                  <div class="h4 mb-0 text-primary">3.2K</div>
+                  <div class="small text-secondary">Beğeni</div>
+                </div>
+              </div>
+              <div class="col-12 col-md">
+                <div class="text-center">
+                  <div class="reputation-score">
+                    <span class="score-value">87</span>/100
+                  </div>
+                  <div class="small text-secondary">Reputation Score</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sekmeler: Hakkında, Postlar, Makaleler, Medya, Aktivite -->
+        <div class="tabs-persona mb-3">
+          <button type="button" class="tab-link active" data-tab="about">Hakkında</button>
+          <button type="button" class="tab-link" data-tab="posts">Postlar</button>
+          <button type="button" class="tab-link" data-tab="articles">Makaleler</button>
+          <button type="button" class="tab-link" data-tab="media">Medya</button>
+          <button type="button" class="tab-link" data-tab="activity">Aktivite</button>
+        </div>
+
+        <div class="row-persona">
+          <div class="col-main">
+            <!-- Hakkında -->
+            <div id="about" class="card-persona mb-4">
+              <div class="card-header-persona">Hakkında</div>
+              <div class="card-body-persona">
+                <p class="mb-3">Merhaba, ben Elif. 10 yılı aşkın süredir yazılım geliştiriyorum. Açık kaynak projelerine katkı sunmayı ve toplulukla bilgi paylaşmayı seviyorum.</p>
+                <h3 class="h6 mb-2">Eğitim</h3>
+                <ul class="text-secondary small mb-3">
+                  <li>XYZ Üniversitesi, Bilgisayar Mühendisliği, 2012</li>
+                </ul>
+                <h3 class="h6 mb-2">Linkler</h3>
+                <p class="small mb-0">
+                  <a href="#">elifyilmaz.dev</a> ·
+                  <a href="#">GitHub</a> ·
+                  <a href="#">Twitter</a>
+                </p>
+              </div>
+            </div>
+
+            <!-- Postlar (örnek) -->
+            <div id="posts" class="d-none">
+              <article class="card-persona mb-3">
+                <div class="post-header">
+                  <div class="d-flex align-items-center gap-2">
+                    <img src="https://ui-avatars.com/api/?name=Elif+Yilmaz&background=D4AF37" alt="" class="avatar">
+                    <div>
+                      <strong>Elif Yılmaz</strong>
+                      <span class="text-secondary small">· 2s</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="post-body">
+                  <p class="mb-0">Bugün takım ile yeni bir projeye başladık. #yazilim</p>
+                </div>
+                <div class="post-actions">
+                  <button type="button">♥ 24</button>
+                  <button type="button">💬 8</button>
+                  <button type="button">🔖 Kaydet</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Makaleler -->
+            <div id="articles" class="d-none">
+              <div class="card-persona mb-3">
+                <div class="card-body-persona">
+                  <a href="article-reader.html" class="text-decoration-none text-dark">
+                    <h3 class="h6">Yazılımda Kariyer Yolculuğu</h3>
+                    <p class="text-secondary small mb-0">5 dk okuma · 120 beğeni</p>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medya / Aktivite boş state -->
+            <div id="media" class="d-none">
+              <div class="empty-state">
+                <div class="empty-state-icon">🖼️</div>
+                <h3 class="empty-state-title">Henüz medya yok</h3>
+                <p class="empty-state-text">Paylaşılan görseller burada listelenecek.</p>
+              </div>
+            </div>
+            <div id="activity" class="d-none">
+              <div class="empty-state">
+                <div class="empty-state-icon">📊</div>
+                <h3 class="empty-state-title">Son etkileşimler</h3>
+                <p class="empty-state-text">Beğeni, yorum ve takip aktiviteleri burada görünecek.</p>
+              </div>
+            </div>
+          </div>
+          <aside class="col-side">
+            <div class="card-persona">
+              <div class="card-header-persona">Rozetler</div>
+              <div class="card-body-persona">
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge-persona badge-premium">Premium</span>
+                  <span class="badge-persona badge-verified">Verified</span>
+                  <span class="badge-persona badge-trusted">Trusted</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links"><a href="#">Hakkında</a><a href="#">Gizlilik</a></div>
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    // Profil sekmeleri: Hakkında varsayılan, diğerleri gizli
+    document.querySelectorAll('.tabs-persona .tab-link').forEach(function(t) {
+      t.addEventListener('click', function() {
+        var id = this.getAttribute('data-tab');
+        document.querySelectorAll('#about, #posts, #articles, #media, #activity').forEach(function(panel) {
+          panel.classList.toggle('d-none', panel.id !== id);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

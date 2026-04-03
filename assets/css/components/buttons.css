@@ -1,0 +1,260 @@
+/**
+ * Persona - Buton bileşenleri
+ * Primary, Secondary, Premium, Outline, Ghost + boyutlar + durumlar
+ */
+
+.btn-persona {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: background-color var(--transition-base),
+              border-color var(--transition-base),
+              color var(--transition-base),
+              box-shadow var(--transition-base),
+              transform var(--transition-fast);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-persona:focus {
+  outline: none;
+}
+
+.btn-persona:focus-visible {
+  box-shadow: var(--shadow-focus);
+}
+
+.btn-persona:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-persona:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------------------------------
+   PRIMARY
+   ----------------------------------------------------------------------- */
+.btn-persona-primary {
+  background: linear-gradient(180deg, var(--color-primary-800) 0%, var(--color-primary-900) 100%);
+  border-color: var(--color-primary-800);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-persona-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--color-primary-700) 0%, var(--color-primary-800) 100%);
+  border-color: var(--color-primary-700);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-persona-primary:active:not(:disabled) {
+  background: var(--color-primary-900);
+  border-color: var(--color-primary-900);
+}
+
+/* -----------------------------------------------------------------------
+   SECONDARY
+   ----------------------------------------------------------------------- */
+.btn-persona-secondary {
+  background: linear-gradient(180deg, var(--color-secondary-400) 0%, var(--color-secondary-500) 100%);
+  border-color: var(--color-secondary-500);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-persona-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--color-secondary-500) 0%, var(--color-secondary-600) 100%);
+  border-color: var(--color-secondary-600);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-persona-secondary:active:not(:disabled) {
+  background: var(--color-secondary-600);
+  border-color: var(--color-secondary-700);
+}
+
+/* -----------------------------------------------------------------------
+   PREMIUM
+   ----------------------------------------------------------------------- */
+.btn-persona-premium {
+  background: linear-gradient(135deg, var(--color-premium-400) 0%, var(--color-premium-500) 50%, var(--color-premium-600) 100%);
+  border-color: var(--color-premium-500);
+  color: var(--color-primary-900);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-premium);
+}
+
+.btn-persona-premium:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--color-premium-300) 0%, var(--color-premium-400) 50%, var(--color-premium-500) 100%);
+  border-color: var(--color-premium-400);
+  box-shadow: var(--shadow-premium-hover);
+}
+
+.btn-persona-premium:active:not(:disabled) {
+  background: var(--color-premium-600);
+  border-color: var(--color-premium-700);
+}
+
+.btn-persona-premium:focus-visible {
+  box-shadow: var(--shadow-focus-premium);
+}
+
+/* -----------------------------------------------------------------------
+   OUTLINE
+   ----------------------------------------------------------------------- */
+.btn-persona-outline {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.btn-persona-outline:hover:not(:disabled) {
+  background: var(--color-neutral-50);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.btn-persona-outline:active:not(:disabled) {
+  background: var(--color-neutral-100);
+}
+
+.btn-persona-outline:focus-visible {
+  border-color: var(--color-secondary-400);
+  box-shadow: var(--shadow-focus);
+}
+
+/* -----------------------------------------------------------------------
+   GHOST
+   ----------------------------------------------------------------------- */
+.btn-persona-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-persona-ghost:hover:not(:disabled) {
+  background: var(--color-neutral-100);
+  color: var(--color-text-primary);
+}
+
+.btn-persona-ghost:active:not(:disabled) {
+  background: var(--color-neutral-200);
+}
+
+/* -----------------------------------------------------------------------
+   DANGER
+   ----------------------------------------------------------------------- */
+.btn-persona-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-text-inverse);
+}
+
+.btn-persona-danger:hover:not(:disabled) {
+  background: var(--color-danger-600);
+  border-color: var(--color-danger-600);
+}
+
+/* -----------------------------------------------------------------------
+   BOYUTLAR
+   ----------------------------------------------------------------------- */
+.btn-persona-xs {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-md);
+}
+
+.btn-persona-sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-lg);
+}
+
+.btn-persona-md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.btn-persona-lg {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-xl);
+}
+
+.btn-persona-xl {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-xl);
+}
+
+/* -----------------------------------------------------------------------
+   ICON BUTTON
+   ----------------------------------------------------------------------- */
+.btn-persona-icon {
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.btn-persona-icon.btn-persona-sm {
+  padding: var(--space-1-5);
+}
+
+.btn-persona-icon.btn-persona-lg {
+  padding: var(--space-3);
+}
+
+/* -----------------------------------------------------------------------
+   FULL WIDTH
+   ----------------------------------------------------------------------- */
+.btn-persona-block {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   LOADING STATE
+   ----------------------------------------------------------------------- */
+.btn-persona.is-loading {
+  pointer-events: none;
+  position: relative;
+  color: transparent !important;
+}
+
+.btn-persona.is-loading::after {
+  content: '';
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: btn-spin 0.6s linear infinite;
+}
+
+.btn-persona.is-loading::after {
+  border-color: transparent;
+  border-right-color: var(--color-text-inverse);
+}
+
+.btn-persona-outline.is-loading::after,
+.btn-persona-ghost.is-loading::after {
+  border-right-color: var(--color-text-secondary);
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}

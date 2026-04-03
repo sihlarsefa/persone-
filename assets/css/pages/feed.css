@@ -1,0 +1,44 @@
+/**
+ * Persona - Feed sayfası özel stilleri
+ * Composer vurgusu, post hover, boş state
+ */
+
+/* Composer tıklanabilir alan vurgusu */
+.post-composer:focus-within .post-composer-input,
+.post-composer:hover .post-composer-input {
+  background: var(--color-neutral-100);
+}
+
+/* Post kartı hover'da hafif yukarı */
+@media (hover: hover) {
+  .post-card:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Premium post kartı üst çizgi */
+.post-card.card-persona-premium {
+  position: relative;
+}
+
+.post-card.card-persona-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-premium-400), var(--color-premium-500));
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+/* Beğeni butonu aktif */
+.post-card-action-btn.liked,
+.post-card-action-btn.is-liked {
+  color: var(--color-danger);
+}
+
+.post-card-action-btn.liked svg,
+.post-card-action-btn.is-liked svg {
+  fill: currentColor;
+}

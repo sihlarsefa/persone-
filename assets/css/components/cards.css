@@ -1,0 +1,151 @@
+/**
+ * Persona - Kart bileşenleri
+ * Standart kart, premium kart, post kartı, istatistik kartı
+ */
+
+.card-persona {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--transition-base),
+              box-shadow var(--transition-base),
+              transform var(--transition-base);
+}
+
+.card-persona:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-persona:active {
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------------------
+   PREMIUM KART
+   ----------------------------------------------------------------------- */
+.card-persona-premium {
+  border-width: 2px;
+  border-color: var(--color-premium-300);
+  border-radius: var(--radius-card-premium);
+  box-shadow: var(--shadow-premium);
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-premium-50) 100%);
+}
+
+.card-persona-premium:hover {
+  border-color: var(--color-premium-400);
+  box-shadow: var(--shadow-premium-hover);
+}
+
+.card-persona-premium .card-persona-premium-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-premium-400), var(--color-premium-500));
+  opacity: 0.9;
+}
+
+/* -----------------------------------------------------------------------
+   CARD HEADER & BODY
+   ----------------------------------------------------------------------- */
+.card-header-persona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+}
+
+.card-header-persona + .card-body-persona {
+  padding-top: var(--space-4);
+}
+
+.card-body-persona {
+  padding: var(--space-5);
+}
+
+.card-body-persona-sm {
+  padding: var(--space-4);
+}
+
+.card-body-persona-lg {
+  padding: var(--space-6);
+}
+
+.card-footer-persona {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-neutral-50);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* -----------------------------------------------------------------------
+   CARD IMAGE
+   ----------------------------------------------------------------------- */
+.card-img-persona {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.card-img-persona-top {
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.card-img-persona-bottom {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* -----------------------------------------------------------------------
+   STAT CARD (istatistik)
+   ----------------------------------------------------------------------- */
+.card-stat {
+  padding: var(--space-5);
+  text-align: center;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-base);
+}
+
+.card-stat:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-primary);
+}
+
+.card-stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+/* -----------------------------------------------------------------------
+   INTERACTIVE CARD (tıklanabilir)
+   ----------------------------------------------------------------------- */
+.card-persona-interactive {
+  cursor: pointer;
+}
+
+.card-persona-interactive:hover {
+  border-color: var(--color-secondary-200);
+}
+
+.card-persona-interactive:active {
+  transform: scale(0.995);
+}

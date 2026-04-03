@@ -1,0 +1,171 @@
+/**
+ * Persona - Öne çıkan insanlar (yüksek puanlı, rozetli)
+ * Ana sayfada insanı ön plana çıkarma, puanla / yorum yap
+ */
+
+.featured-people .card-header-persona .text-xs {
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 767px) {
+  .featured-people .card-header-persona .text-xs.ms-auto {
+    display: none;
+  }
+}
+
+.featured-people-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .featured-people-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .featured-people-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featured-person-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.featured-person-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.featured-person-card.card-persona-premium:hover {
+  box-shadow: var(--shadow-premium-hover);
+}
+
+.featured-person-avatar-wrap {
+  position: relative;
+  margin-bottom: var(--space-3);
+}
+
+.featured-person-score {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-0-5) var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
+
+.featured-person-score .score-value {
+  color: var(--color-secondary-600);
+}
+
+.featured-person-score .score-max {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-normal);
+}
+
+.featured-person-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-0-5);
+}
+
+.featured-person-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.featured-person-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.featured-person-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.featured-person-actions .btn-persona-block {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Post kartında puanlama linki */
+.post-card-rate-link {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary-600);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.post-card-rate-link:hover {
+  color: var(--color-secondary-700);
+  text-decoration: underline;
+}
+
+.reputation-score-inline {
+  font-size: var(--font-size-xs);
+}
+
+.reputation-score-inline .score-value {
+  color: var(--color-secondary-600);
+}
+
+/* Sidebar: yüksek puanlı insanlar */
+.sidebar-widget-highlight .sidebar-widget-header {
+  color: var(--color-primary);
+}
+
+.user-suggestion-row-rated {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.user-suggestion-row-rated:hover {
+  background: var(--color-neutral-50);
+}
+
+.user-suggestion-row-rated:last-of-type {
+  border-bottom: none;
+}
+
+.user-suggestion-row-rated .user-suggestion-meta .reputation-score {
+  font-size: var(--font-size-xs);
+}
+
+.user-suggestion-row-rated .badge-persona-sm {
+  padding: 2px var(--space-1);
+  font-size: 10px;
+}

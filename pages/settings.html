@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayarlar · Persona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="app-layout">
+  <nav class="navbar-persona">
+    <a href="../index.html" class="navbar-brand">◆ Persona</a>
+    <div class="navbar-nav">
+      <a href="../index.html" class="nav-link-persona">Akış</a>
+      <a href="explore.html" class="nav-link-persona">Keşfet</a>
+      <a href="profile.html" class="nav-link-persona">Profil</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="profile.html" class="btn-persona btn-persona-ghost btn-persona-sm">Profil</a>
+      <a href="profile.html"><img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="Profil" class="avatar avatar-sm"></a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+    <main class="main-content">
+      <div class="container-persona" style="max-width: 640px;">
+        <h1 class="mb-4">Ayarlar</h1>
+
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">Profil</div>
+          <div class="card-body-persona">
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Profil fotoğrafı</label>
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name=Kullanici&background=0B1B3A&color=fff" alt="" class="avatar avatar-lg">
+                <button type="button" class="btn-persona btn-persona-outline btn-persona-sm">Değiştir</button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Kapak görseli</label>
+              <div class="border rounded p-3 text-center text-secondary small" style="border-style: dashed !important;">
+                Kapak yükle
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">İsim</label>
+              <input type="text" class="form-control-persona" value="Kullanıcı Adı" placeholder="İsim">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Kullanıcı adı (@)</label>
+              <input type="text" class="form-control-persona" value="kullanici" placeholder="@kullanici">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Kısa bio</label>
+              <textarea class="form-control-persona" rows="2" placeholder="Kendini kısaca anlat"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small text-secondary">Şehir</label>
+              <select class="form-control-persona form-select">
+                <option>İstanbul</option>
+                <option>Ankara</option>
+                <option>İzmir</option>
+              </select>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small text-secondary">Linkler (website, sosyal medya)</label>
+              <input type="url" class="form-control-persona mb-2" placeholder="https://...">
+              <button type="button" class="btn-persona btn-persona-ghost btn-persona-sm">+ Link ekle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">Bildirimler</div>
+          <div class="card-body-persona">
+            <label class="d-flex align-items-center justify-content-between gap-3 mb-2">
+              <span class="small">Beğeni bildirimi</span>
+              <input type="checkbox" checked>
+            </label>
+            <label class="d-flex align-items-center justify-content-between gap-3 mb-2">
+              <span class="small">Yorum bildirimi</span>
+              <input type="checkbox" checked>
+            </label>
+            <label class="d-flex align-items-center justify-content-between gap-3 mb-0">
+              <span class="small">Takip bildirimi</span>
+              <input type="checkbox" checked>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">Gizlilik</div>
+          <div class="card-body-persona">
+            <label class="d-flex align-items-center justify-content-between gap-3 mb-2">
+              <span class="small">Profili herkese açık tut</span>
+              <input type="checkbox" checked>
+            </label>
+            <label class="d-flex align-items-center justify-content-between gap-3 mb-0">
+              <span class="small">Arama motorlarında görünsün</span>
+              <input type="checkbox" checked>
+            </label>
+          </div>
+        </div>
+
+        <div class="card-persona mb-4 card-persona-premium">
+          <div class="card-body-persona">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge-persona badge-premium">Premium</span>
+              <strong>Daha görünür olmak ister misin?</strong>
+            </div>
+            <p class="small text-secondary mb-3">Listeleme önceliği, gold çerçeve, daha fazla medya alanı ve detaylı analytics.</p>
+            <button type="button" class="btn-persona btn-persona-premium btn-persona-sm">Premium'a geç</button>
+          </div>
+        </div>
+
+        <div class="card-persona mb-4">
+          <div class="card-header-persona">Hesap</div>
+          <div class="card-body-persona">
+            <a href="#" class="d-block small text-secondary mb-2">Şifre değiştir</a>
+            <a href="#" class="d-block small text-danger">Hesabı kapat</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer-persona">
+    <div class="container-persona">
+      <div class="footer-links"><a href="#">Topluluk Kuralları</a><a href="#">Gizlilik</a></div>
+      <span class="footer-copy">© Persona</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
